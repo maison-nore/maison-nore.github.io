@@ -88,7 +88,9 @@ if(filters){const on=$('#only-online'),metal=$('#metal');{const l=metal.closest(
  const go=()=>{const k=$('[name=kind]:checked').value;let n=0;$$('.coll').forEach(s=>{let c=0;$$('.card',s).forEach(x=>{const y=(!k||x.dataset.kind===k)&&(!metal.value||x.dataset.metal===metal.value)&&(!on.checked||x.dataset.online==='1');x.hidden=!y;c+=y});s.hidden=!c;n+=c});$('#shown').textContent=n===1?T('1 pieza'):T('{n} piezas',n);$('#empty').hidden=n>0};
  const soft=()=>document.startViewTransition&&!calm?document.startViewTransition(go):go();
  filters.addEventListener('change',soft);filters.addEventListener('submit',e=>e.preventDefault());$('#reset').onclick=()=>{filters.reset();on.checked=false;soft()};go()}
-$$('.card a').forEach(a=>a.addEventListener('click',()=>{const s=$('#shot');if(s)s.style.viewTransitionName='none';$('img',a).style.viewTransitionName='pieza'}));
+$$('.card a').forEach(a=>a.addEventListener('click',()=>{const s=$('#shot');if(s)s.style.viewTransitionName='none';const i=$('img',a);i.style.viewTransitionName='pieza';const r=i.getBoundingClientRect();try{sessionStorage.setItem('nore-abre',JSON.stringify([Date.now(),[innerWidth-r.right,innerHeight-r.bottom,r.left].map(v=>Math.max(0,Math.round(v))+'px')]))}catch{}}));
+/* la foto de la ficha empieza a llegar en cuanto el cursor o el dedo toca la tarjeta */
+$$('.card a').forEach(a=>{for(const t of['pointerenter','touchstart','focus'])a.addEventListener(t,()=>{new Image().src=raiz+'img/ficha-'+a.dataset.slug+'.webp'},{once:true,passive:true})});
 addEventListener('pageshow',e=>{if(e.persisted)$$('.card img').forEach(i=>i.style.viewTransitionName='')});
 
 /* ---- visor: zoom, giro y tamaño real ---- */

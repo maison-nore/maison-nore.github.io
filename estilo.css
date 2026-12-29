@@ -231,3 +231,15 @@ html:has(.medida[open]){overflow:hidden}
 @media(min-width:1181px){html:has(.tools) .top nav{gap:18px}}
 @media(max-width:959px){.pano{inset:0}.cierra{right:22px;top:8px}.obj i:nth-child(even):not(.cara){display:none}
 .pano .lado{width:calc(var(--px)*53.98)}.pano .tarj{width:calc(var(--px)*53.98);aspect-ratio:53.98/85.6}.pano .tarj svg{max-width:none;position:absolute;left:0;top:0;width:calc(var(--px)*85.6);height:calc(var(--px)*53.98);transform-origin:0 0;transform:translateX(calc(var(--px)*53.98)) rotate(90deg)}.pista{top:auto;bottom:calc(100% + 14px);margin:0;width:min(420px,calc(100vw - 56px));font-size:15px;line-height:1.35}.tirador{top:28px;margin-top:0}}
+/* la pieza que se posa en el dial es más ancha que el círculo: al moverse con el cursor nunca enseña el corte de la correa */
+.disc img[src*="dial-aube-rose"]{inset:-10%;width:120%;height:120%;max-width:none}
+/* abrir una pieza: viaja siempre sólida y la página nueva se abre, opaca, desde su foto (ver ABRE en build.mjs) */
+.abre::view-transition-group(pieza){animation-duration:.6s;animation-timing-function:cubic-bezier(.45,0,.15,1)}.abre::view-transition-group(cabecera){animation:none}
+.abre::view-transition-image-pair(*){isolation:auto}.abre::view-transition-old(*),.abre::view-transition-new(*){mix-blend-mode:normal;animation:none}
+.abre::view-transition-new(root){animation:abre .44s cubic-bezier(.45,0,.15,1) both}@keyframes abre{from{clip-path:inset(0 var(--ad,30%) var(--ab,30%) var(--ai,30%))}to{clip-path:inset(0)}}
+.abre::view-transition-new(cabecera){animation:abrecab .44s cubic-bezier(.45,0,.15,1) both}@keyframes abrecab{from{clip-path:inset(0 var(--ad,30%) 0 var(--ai,30%))}to{clip-path:inset(0)}}
+.abre::view-transition-old(pieza),.abre::view-transition-old(cabecera){opacity:0}
+/* el texto se descubre, línea a línea, cuando la pieza ya ha pasado */
+.escribe .piece .info>*{animation:escribe .42s cubic-bezier(.45,0,.15,1) .3s backwards}@keyframes escribe{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 -10%)}}
+/* si la foto grande aún no ha llegado, la de la tarjeta se queda hasta que llegue */
+.abre.espera::view-transition-old(pieza){opacity:1;animation:queda 2.5s linear both}@keyframes queda{from,to{opacity:1}}

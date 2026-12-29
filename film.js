@@ -25,9 +25,9 @@ const setHour=(h,snap)=>{hour=(h+24)%24;const c=tono(hour);dark=(c[0]*.3+c[1]*.6
   const im=new Image();im.alt='';im.src=o.dataset.img;im.decode().catch(()=>{}).then(()=>{if(cur!==o)return;for(const v of disc.children){v.classList.add('fuera');setTimeout(()=>v.remove(),380)}disc.append(im)})}
  if(snap){const from=hour,to=+cur.dataset.hour;let dl=to-from;if(dl>12)dl-=24;if(dl<-12)dl+=24;if(calm||Math.abs(dl)<.02){if(Math.abs(dl)>.02)setHour(to);return}const t0=performance.now();clearTimeout(setHour.t);const go=t=>{if(drag)return;const u=clamp((t-t0)/420);setHour(from+dl*(1-(1-u)**3));if(u<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
  if(active)paint()};
-let drag=false,active=false;
+let drag=false,active=false,roce=[0,0];
 /* la pieza y el aro se mueven un poco con el cursor, cada uno a su distancia */
-if(!calm)sec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;sec.style.setProperty('--tx',(e.clientX/innerWidth*2-1).toFixed(3));sec.style.setProperty('--ty',(e.clientY/innerHeight*2-1).toFixed(3))});
+if(!calm)sec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;roce=[+(e.clientX/innerWidth*2-1).toFixed(3),+(e.clientY/innerHeight*2-1).toFixed(3)];sec.style.setProperty('--tx',roce[0]);sec.style.setProperty('--ty',roce[1])});
 const toHour=e=>{const r=dial.getBoundingClientRect();return((Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))/Math.PI*12)+24)%24};
 hand.addEventListener('pointerdown',e=>{drag=true;hand.setPointerCapture(e.pointerId);e.preventDefault()});
 hand.addEventListener('pointermove',e=>{if(drag)setHour(toHour(e))});
@@ -251,7 +251,8 @@ const tex=(url,u)=>fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b
 
 /* ---------- estado ---------- */
 let W=1,H=1,dpr=1,fino=1,lento=16,nf=0,baja_=1,clava=false,movil=false;const size=()=>{W=stage.clientWidth;H=stage.clientHeight;movil=W<760||W/H<1;dpr=Math.min(devicePixelRatio||1,2)*fino;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);medir()};
-const T0=10+10/60;/* la hora de la foto */
+const T0=10+9.1/60;/* la hora de la foto */
+const LF=[-.25,-.85];/* la luz de la foto: al posarse en el dial, el reloj llega siempre a esta */
 let reloj=10+7/60,vel=0,tl=[-.25,-.85],lz=[-.25,-.85],tp=[0,0],pt=[0,0],yawU=0,yawV=0,agarra=null,cor=0,pot=0,cuerda=false,anda=false,rueda=0,vr=0,fase=0,seg=.625,hayRaton=false,listo=0;
 /* cabecera: cada letra se aclara justo donde pisa la correa */
 const barra=document.getElementById('top'),piezasB=[...barra.querySelectorAll('.mark,.acts>*,#menu-btn,nav a')];let cajas=[],cajasT=0;
@@ -267,7 +268,7 @@ function tine(si,x,y,s,co){
   if(g!==c.n._g){c.n._g=g;c.n.style.background=g;c.n.style.webkitBackgroundClip=c.n.style.backgroundClip='text';c.n.style.webkitTextFillColor='transparent'}}
 }
 const asa=document.getElementById('corona'),hora=document.getElementById('hora'),wind=document.getElementById('wind'),wt=document.getElementById('wind-t');
-/* postura fija para sacar los fotogramas del giro de la ficha: nore.pon({fijo:{yaw,dobla,sale}}) */
+/* postura fija para sacar los fotogramas del giro de la ficha: nore.pon({fijo:{yaw,dobla,sale}}). nore.pon({fijo:{dial:1}}) es la pieza posada en el dial (posado.mjs) */
 let fijo=null;
 let DL={x:0,y:0,r:.2,R:.3};
 const medir=()=>{const dw=dial.parentElement,sal=dw.style.getPropertyValue('--sal');dw.style.setProperty('--sal',1);const st=stage.getBoundingClientRect(),b=disc.getBoundingClientRect(),z=dial.getBoundingClientRect();DL={x:(b.left+b.width/2-st.left-W/2)/H,y:(b.top+b.height/2-st.top-H/2)/H,r:b.width/2/H,R:z.width*.545/H};dw.style.setProperty('--sal',sal||1)};
@@ -287,7 +288,10 @@ function draw(now,dt){
  if(i===0){const u=ease(t),b=Z[1];x=mix(a.x,b.x,u);y=mix(a.y,b.y,u);l=mix(a.l,b.l,u);yaw=0}
  else if(i===1){const u=ss(0,1,t),b=Z[2];x=mix(a.x,b.x,u);y=mix(a.y,b.y,u);l=mix(a.l,b.l,u);yaw=Math.PI*ss(.05,.95,t)}
  else if(i===2){const u=ss(0,.58,t);pre=u;cae=ease(clamp((t-.62)/.37));const g=Math.max(a.l,DL.R/.372);x=mix(a.x,D.x+43/4096*mix(g,DL.r*2,cae)*-1,u);y=mix(a.y,D.y-156/4096*mix(g,DL.r*2,cae),u);l=mix(mix(a.l,g,u),DL.r*2,cae);yaw=Math.PI*(1-ss(.03,.56,t))}
- else{x=D.x;y=D.y;l=DL.r*2;yaw=0;cae=1}
+ else{l=DL.r*2;x=D.x-43/4096*l;y=D.y-156/4096*l;yaw=0;cae=1}
+ /* la pieza del dial se mueve unos puntos con el cursor (ver estilo.css): el reloj llega ya con ese mismo desvío */
+ x+=roce[0]*7/H*cae;y+=roce[1]*7/H*cae;
+ if(fijo?.dial){l=1/1.2;x=-43/4096*l;y=-156/4096*l;yaw=0;cae=1}
  const libre=1-ss(0,.35,i===2?t:i===3?1:0),luzK=1-cae;
 
  /* corona e inercia */
@@ -307,21 +311,24 @@ function draw(now,dt){
  const auto=hayRaton?tl:[mix(-.65,.55,clamp(p/(S[1].p1))),mix(-.75,-.25,clamp(p/(S[1].p1)))];
  for(const j of[0,1]){lz[j]+=(auto[j]-lz[j])*sua(.085);pt[j]+=(tp[j]*libre-pt[j])*sua(.07)}
  if(!agarra||agarra.q!=='giro'){yawV+=(-yawU*.030-yawV*.16)*k;yawU+=yawV*k}
- yaw+=(yawU+pt[0]*.13)*libre;if(fijo)yaw=fijo.yaw;const pit=-pt[1]*.09*libre;
+ yaw+=(yawU+pt[0]*.13)*libre;if(fijo&&!fijo.dial)yaw=fijo.yaw;const pit=-pt[1]*.09*libre;
  const s=l/4096,persp=mix(1/3,0,cae);
  const V=[x,y,s,persp],G=[Math.cos(yaw),Math.sin(yaw),Math.cos(pit),Math.sin(pit)];
- if(cae>=1&&i===3){if(!fin){fin=true;cv.style.visibility='hidden'}}else{if(fin){fin=false;cv.style.visibility=''}
+ const Lz=[0,1].map(j=>mix(lz[j],LF[j],ss(0,.85,cae)));
+ /* ya posado, el lienzo se retira sobre la misma imagen del dial: misma luz, misma hora, mismo sitio */
+ const velo=i===3&&!fijo?(cur===ALBA?1-ss(0,.12,p-S[3].p0):0):1;if(draw.velo!==velo){draw.velo=velo;cv.style.opacity=velo}
+ if(velo<=0){if(!fin){fin=true;cv.style.visibility='hidden'}}else{if(fin){fin=false;cv.style.visibility=''}
  if(listo>=4){
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const vista=x+W/H/2;
-  gl.disable(gl.DEPTH_TEST);gl.useProgram(Q.p);const q=Q.u;gl.uniform2f(q.R,cv.width,cv.height);gl.uniform4fv(q.V,V);gl.uniform2fv(q.L,lz);gl.uniform1f(q.an,Math.max(.2,Math.abs(G[0])));gl.uniform1f(q.fu,1-ss(0,.4,cae));gl.uniform1f(q.noche,noche);gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.disable(gl.DEPTH_TEST);gl.useProgram(Q.p);const q=Q.u;gl.uniform2f(q.R,cv.width,cv.height);gl.uniform4fv(q.V,V);gl.uniform2fv(q.L,Lz);gl.uniform1f(q.an,Math.max(.2,Math.abs(G[0])));gl.uniform1f(q.fu,1-ss(0,.4,cae));gl.uniform1f(q.noche,noche);gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(P.p);const u=P.u;
   gl.uniform1i(u.tf,0);gl.uniform1i(u.tb,1);gl.uniform1i(u.ta,2);gl.uniform1i(u.tc,3);
   gl.uniform2f(u.R,cv.width,cv.height);gl.uniform4fv(u.V,V);gl.uniform4fv(u.G,G);gl.uniform1f(u.noche,noche);gl.uniform1f(u.pot,pot);gl.uniform1f(u.cor,cor-Math.floor(cor/.25)*.25);gl.uniform1f(u.giroF,g1);gl.uniform1f(u.golpe,g2);gl.uniform1f(u.rueda,rueda);gl.uniform1f(u.luzK,luzK);
-  gl.uniform3f(u.H,hr%12/12*Math.PI*2,hr%1*Math.PI*2,sg*Math.PI*2);gl.uniform2fv(u.L,lz);gl.uniform2f(u.ojo,Math.sin(yaw)*(1-cae),-Math.sin(pit)*(1-cae));
-  gl.uniform4f(u.clip,D.x,D.y,i===2&&cae>0?mix(1.6,DL.r,ss(.35,1,cae)):9,0);
+  gl.uniform3f(u.H,hr%12/12*Math.PI*2,hr%1*Math.PI*2,sg*Math.PI*2);gl.uniform2fv(u.L,Lz);gl.uniform2f(u.ojo,Math.sin(yaw)*(1-cae),-Math.sin(pit)*(1-cae));
+  gl.uniform4f(u.clip,D.x,D.y,fijo?.dial?9:i===3||(i===2&&cae>0)?mix(1.6,DL.r,ss(.35,1,cae)):9,0);
   const c=G[0],dib=(m,modo,lado)=>{gl.uniform1i(u.modo,modo);gl.uniform1f(u.lado,lado);gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)};
-  gl.uniform1f(u.dobla,fijo?fijo.dobla:(c>=0?.5+.5*Math.pow(c,4):mix(.5,-1,ss(0,1,-c)))*(1-cae));gl.uniform1f(u.sale,fijo?fijo.sale:.42*(1-cae)*ss(-.75,-.1,c)*(1-ss(.72,.995,c)));const f=c>=0?1:-1;
+  gl.uniform1f(u.dobla,fijo&&!fijo.dial?fijo.dobla:(c>=0?.5+.5*Math.pow(c,4):mix(.5,-1,ss(0,1,-c)))*(1-cae));gl.uniform1f(u.sale,fijo&&!fijo.dial?fijo.sale:.42*(1-cae)*ss(-.75,-.1,c)*(1-ss(.72,.995,c)));const f=c>=0?1:-1;
   const cara=lado=>{dib(arriba,2,lado);dib(abajo,2,lado);dib(caja,0,lado);dib(redonda,0,lado)};
   if(Math.abs(c)<.6)cara(-f);if(Math.abs(c)<.9995){dib(lados,3,1);dib(cuerpo,1,1);dib(pared,1,1);dib(tapa,4,1)}cara(f);
  }}
