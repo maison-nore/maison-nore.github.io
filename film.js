@@ -221,7 +221,7 @@ const FQ=`#version 300 es
 precision highp float;in vec2 p;out vec4 O;uniform vec4 V;uniform vec2 L;uniform float an,fu,noche;
 float s1(float a,float b,float v){float t=clamp((v-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
 float caja(vec2 q,vec2 b,float s){vec2 d=abs(q)-b;return (1.-s1(-s,s,d.x))*(1.-s1(-s,s,d.y));}
-void main(){vec2 q=(p-V.xy+L*vec2(.045,.05)-vec2(0.,.03))/V.z;q.x/=an;float a=1.-s1(.72,1.42,length(q)/1560.);a=max(a,caja(q,vec2(815.,2350.),420.)*.85);a*=fu*mix(.36,.55,noche);O=vec4(vec3(.08,.035,.05)*a,a);}`;
+void main(){vec2 q=(p-V.xy+(L*vec2(.045,.05)-vec2(0.,.03))*V.w)/V.z;q.x/=an;float a=1.-s1(.72,1.42,length(q)/1560.);a=max(a,caja(q,vec2(815.,2350.),420.)*.85);a*=fu*mix(.36,.55,noche);O=vec4(vec3(.08,.035,.05)*a,a);}`;
 
 let vivo=true;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost()){console.error(gl.getShaderInfoLog(o));vivo=false}return o};
 const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost()){console.error(gl.getProgramInfoLog(p));vivo=false}const u={};for(let i=0;i<(gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)||0);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
@@ -253,7 +253,7 @@ const tex=(url,u)=>fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b
 let W=1,H=1,dpr=1,fino=1,lento=16,nf=0,baja_=1,clava=false,movil=false;const size=()=>{W=stage.clientWidth;H=stage.clientHeight;movil=W<760||W/H<1;dpr=Math.min(devicePixelRatio||1,2)*fino;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);medir()};
 const T0=10+9.1/60;/* la hora de la foto */
 const LF=[-.25,-.85];/* la luz de la foto: al posarse en el dial, el reloj llega siempre a esta */
-let reloj=10+7/60,vel=0,tl=[-.25,-.85],lz=[-.25,-.85],tp=[0,0],pt=[0,0],yawU=0,yawV=0,agarra=null,cor=0,pot=0,cuerda=false,anda=false,rueda=0,vr=0,fase=0,seg=.625,hayRaton=false,listo=0;
+let reloj=10+7/60,vel=0,tl=[-.25,-.85],lz=[-.25,-.85],tp=[0,0],pt=[0,0],yawU=0,yawV=0,agarra=null,cor=0,pot=0,cuerda=false,anda=false,rueda=0,vr=0,fase=0,seg=.625,hayRaton=false,listo=0,frenteOk=false;
 /* cabecera: cada letra se aclara justo donde pisa la correa */
 const barra=document.getElementById('top'),piezasB=[...barra.querySelectorAll('.mark,.acts>*,#menu-btn,nav a')];let cajas=[],cajasT=0;
 const limpia=n=>{if(n._g){n._g='';n.style.removeProperty('background');n.style.removeProperty('-webkit-background-clip');n.style.removeProperty('background-clip');n.style.removeProperty('-webkit-text-fill-color')}};
@@ -268,7 +268,7 @@ function tine(si,x,y,s,co){
   if(g!==c.n._g){c.n._g=g;c.n.style.background=g;c.n.style.webkitBackgroundClip=c.n.style.backgroundClip='text';c.n.style.webkitTextFillColor='transparent'}}
 }
 const asa=document.getElementById('corona'),hora=document.getElementById('hora'),wind=document.getElementById('wind'),wt=document.getElementById('wind-t');
-/* postura fija para sacar los fotogramas del giro de la ficha: nore.pon({fijo:{yaw,dobla,sale}}). nore.pon({fijo:{dial:1}}) es la pieza posada en el dial (posado.mjs) */
+/* postura fija para sacar los fotogramas del giro de la ficha: nore.pon({fijo:{yaw,dobla,sale}}). nore.pon({fijo:{dial:1}}) es la pieza posada en el dial y {fijo:{cartel:l,k}} la imagen que se ve mientras carga la portada (posado.mjs) */
 let fijo=null;
 let DL={x:0,y:0,r:.2,R:.3};
 const medir=()=>{const dw=dial.parentElement,sal=dw.style.getPropertyValue('--sal');dw.style.setProperty('--sal',1);const st=stage.getBoundingClientRect(),b=disc.getBoundingClientRect(),z=dial.getBoundingClientRect();DL={x:(b.left+b.width/2-st.left-W/2)/H,y:(b.top+b.height/2-st.top-H/2)/H,r:b.width/2/H,R:z.width*.545/H};dw.style.setProperty('--sal',sal||1)};
@@ -292,6 +292,8 @@ function draw(now,dt){
  /* la pieza del dial se mueve unos puntos con el cursor (ver estilo.css): el reloj llega ya con ese mismo desvío */
  x+=roce[0]*7/H*cae;y+=roce[1]*7/H*cae;
  if(fijo?.dial){l=1/1.2;x=-43/4096*l;y=-156/4096*l;yaw=0;cae=1}
+ if(fijo?.cartel){l=fijo.cartel;x=y=yaw=0}
+ const suelto=fijo&&!fijo.dial&&!fijo.cartel;
  const libre=1-ss(0,.35,i===2?t:i===3?1:0),luzK=1-cae;
 
  /* corona e inercia */
@@ -311,24 +313,26 @@ function draw(now,dt){
  const auto=hayRaton?tl:[mix(-.65,.55,clamp(p/(S[1].p1))),mix(-.75,-.25,clamp(p/(S[1].p1)))];
  for(const j of[0,1]){lz[j]+=(auto[j]-lz[j])*sua(.085);pt[j]+=(tp[j]*libre-pt[j])*sua(.07)}
  if(!agarra||agarra.q!=='giro'){yawV+=(-yawU*.030-yawV*.16)*k;yawU+=yawV*k}
- yaw+=(yawU+pt[0]*.13)*libre;if(fijo&&!fijo.dial)yaw=fijo.yaw;const pit=-pt[1]*.09*libre;
- const s=l/4096,persp=mix(1/3,0,cae);
+ yaw+=(yawU+pt[0]*.13)*libre;if(suelto)yaw=fijo.yaw;const pit=-pt[1]*.09*libre;
+ const s=l/4096,persp=mix(1/3,0,cae)/(fijo?.cartel?fijo.k:1);
  const V=[x,y,s,persp],G=[Math.cos(yaw),Math.sin(yaw),Math.cos(pit),Math.sin(pit)];
  const Lz=[0,1].map(j=>mix(lz[j],LF[j],ss(0,.85,cae)));
  /* ya posado, el lienzo se retira sobre la misma imagen del dial: misma luz, misma hora, mismo sitio */
  const velo=i===3&&!fijo?(cur===ALBA?1-ss(0,.12,p-S[3].p0):0):1;if(draw.velo!==velo){draw.velo=velo;cv.style.opacity=velo}
  if(velo<=0){if(!fin){fin=true;cv.style.visibility='hidden'}}else{if(fin){fin=false;cv.style.visibility=''}
- if(listo>=4){
+ /* para el primer momento basta con el frente; el reverso llega mientras tanto */
+ const hay=listo>=4||(frenteOk&&(i===0||(i===1&&t<.3)));
+ if(hay){
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const vista=x+W/H/2;
-  gl.disable(gl.DEPTH_TEST);gl.useProgram(Q.p);const q=Q.u;gl.uniform2f(q.R,cv.width,cv.height);gl.uniform4fv(q.V,V);gl.uniform2fv(q.L,Lz);gl.uniform1f(q.an,Math.max(.2,Math.abs(G[0])));gl.uniform1f(q.fu,1-ss(0,.4,cae));gl.uniform1f(q.noche,noche);gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.disable(gl.DEPTH_TEST);gl.useProgram(Q.p);const q=Q.u;gl.uniform2f(q.R,cv.width,cv.height);gl.uniform4f(q.V,x,y,s,fijo?.cartel?fijo.k:1);gl.uniform2fv(q.L,Lz);gl.uniform1f(q.an,Math.max(.2,Math.abs(G[0])));gl.uniform1f(q.fu,1-ss(0,.4,cae));gl.uniform1f(q.noche,noche);gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(P.p);const u=P.u;
   gl.uniform1i(u.tf,0);gl.uniform1i(u.tb,1);gl.uniform1i(u.ta,2);gl.uniform1i(u.tc,3);
   gl.uniform2f(u.R,cv.width,cv.height);gl.uniform4fv(u.V,V);gl.uniform4fv(u.G,G);gl.uniform1f(u.noche,noche);gl.uniform1f(u.pot,pot);gl.uniform1f(u.cor,cor-Math.floor(cor/.25)*.25);gl.uniform1f(u.giroF,g1);gl.uniform1f(u.golpe,g2);gl.uniform1f(u.rueda,rueda);gl.uniform1f(u.luzK,luzK);
   gl.uniform3f(u.H,hr%12/12*Math.PI*2,hr%1*Math.PI*2,sg*Math.PI*2);gl.uniform2fv(u.L,Lz);gl.uniform2f(u.ojo,Math.sin(yaw)*(1-cae),-Math.sin(pit)*(1-cae));
   gl.uniform4f(u.clip,D.x,D.y,fijo?.dial?9:i===3||(i===2&&cae>0)?mix(1.6,DL.r,ss(.35,1,cae)):9,0);
   const c=G[0],dib=(m,modo,lado)=>{gl.uniform1i(u.modo,modo);gl.uniform1f(u.lado,lado);gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)};
-  gl.uniform1f(u.dobla,fijo&&!fijo.dial?fijo.dobla:(c>=0?.5+.5*Math.pow(c,4):mix(.5,-1,ss(0,1,-c)))*(1-cae));gl.uniform1f(u.sale,fijo&&!fijo.dial?fijo.sale:.42*(1-cae)*ss(-.75,-.1,c)*(1-ss(.72,.995,c)));const f=c>=0?1:-1;
+  gl.uniform1f(u.dobla,suelto?fijo.dobla:(c>=0?.5+.5*Math.pow(c,4):mix(.5,-1,ss(0,1,-c)))*(1-cae));gl.uniform1f(u.sale,suelto?fijo.sale:.42*(1-cae)*ss(-.75,-.1,c)*(1-ss(.72,.995,c)));const f=c>=0?1:-1;
   const cara=lado=>{dib(arriba,2,lado);dib(abajo,2,lado);dib(caja,0,lado);dib(redonda,0,lado)};
   if(Math.abs(c)<.6)cara(-f);if(Math.abs(c)<.9995){dib(lados,3,1);dib(cuerpo,1,1);dib(pared,1,1);dib(tapa,4,1)}cara(f);
  }}
@@ -353,7 +357,7 @@ function draw(now,dt){
  if(i===2)hand.style.setProperty('--a',+ALBA.dataset.hour*15+'deg');
  else if(i===3){if(draw.i!==3)setHour(+ALBA.dataset.hour);if(p<S[3].p0+.3&&p<draw.p&&cur!==ALBA&&!drag&&!draw.v){draw.v=1;turn(ALBA);setTimeout(()=>draw.v=0,1500)}}
  draw.i=i;draw.p=p;draw.e={x,y,s,yaw,i,t,cae};
- return listo>=4}
+ return listo>=4||(frenteOk&&i===0)}
 
 /* ---------- manos ---------- */
 const loc=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left-W/2)/H,(e.clientY-r.top-H/2)/H]};
@@ -388,7 +392,9 @@ function stop(){dead=true;film.classList.remove('live','ready');film.style.heigh
 if(!vivo)stop();else{
 film.classList.add('live');film.style.height=`calc(${(TOTAL+1.5)*100}svh)`;size();
 const g=MT>=4096&&Math.min(W,H)*(devicePixelRatio||1)>1100?'':'-m',c=(n,u)=>tex(`${document.documentElement.dataset.raiz||''}img/reloj/${n}.webp`,u).then(()=>listo++);
-c('frente'+g,0).then(()=>Promise.all([c('agujas',2),c('altura',3),c('reverso'+g,1)])).catch(stop);
+/* primero la imagen de portada, entera; las texturas empiezan después para no quitarle sitio */
+const cartel=film.querySelector('.portada'),puesta=cartel.decode().then(()=>cartel.classList.add('ya')).catch(()=>{});
+Promise.race([puesta,new Promise(r=>setTimeout(r,2500))]).then(()=>Promise.all([Promise.all([c('frente'+g,0),c('agujas',2),c('altura',3)]).then(()=>{frenteOk=true}),c('reverso'+g,1)])).catch(stop);
 new IntersectionObserver(([e])=>{const v=e.isIntersecting;if(v&&!vis){vis=true;last=performance.now();requestAnimationFrame(loop)}vis=v}).observe(film);
 requestAnimationFrame(loop);let rz;addEventListener('resize',()=>{if(stage.clientWidth===W&&Math.abs(stage.clientHeight-H)<2)return;clearTimeout(rz);rz=setTimeout(size,80)});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();stop()});

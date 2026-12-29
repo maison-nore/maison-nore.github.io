@@ -203,7 +203,7 @@ html:has(.medida[open]){overflow:hidden}
 .luz-r{position:absolute;inset:0;background:linear-gradient(calc(115deg + var(--rx,0)*.8deg),#fff0 calc(38% + var(--rx,0)*1.1%),#fff4 calc(48% + var(--rx,0)*1.1%),#fff0 calc(60% + var(--rx,0)*1.1%));clip-path:circle(calc(var(--cr)*.86) at var(--cx) var(--cy))}
 .cota{position:absolute;left:calc(var(--cx) - var(--cr));width:calc(var(--cr)*2);top:calc(100% + var(--px)*4);margin:0;text-align:center;border-top:1px solid currentColor;padding-top:8px}.cota::before,.cota::after{content:"";position:absolute;top:-6px;height:11px;border-left:1px solid currentColor;left:0}.cota::after{left:auto;right:0}
 .tarj{position:relative;width:calc(var(--px)*85.6);aspect-ratio:85.6/53.98;border-radius:calc(var(--px)*3.18);box-shadow:0 1px 0 #f0c4ae66 inset,0 1px 1px #1a0b10,0 2px 3px #1a0b1080,-10px 20px 30px -6px #1a0b1066;touch-action:none}.tarj svg{display:block;width:100%;height:100%;border-radius:inherit;font-family:Ysabeau,Optima,sans-serif}
-.tirador{position:absolute;right:-24px;top:50%;width:48px;height:88px;margin-top:-44px;background:none;border:0;padding:0;cursor:ew-resize;touch-action:none}.tirador::before{content:"";position:absolute;left:21px;top:16px;bottom:16px;width:6px;border-radius:3px;background:#e3ab92;box-shadow:0 0 0 2px #21131a;transition:transform .25s}.tirador:hover::before{transform:scaleY(1.2)}.tarj:has(#cal:focus-visible) .tirador::before{outline:3px solid var(--ink);outline-offset:4px}
+.tirador{position:absolute;right:-24px;top:50%;width:48px;height:88px;margin-top:-44px;background:none;border:0;padding:0;cursor:ew-resize;touch-action:none;outline:0}.tirador::before{content:"";position:absolute;left:21px;top:16px;bottom:16px;width:6px;border-radius:3px;background:#e3ab92;box-shadow:0 0 0 2px #21131a;transition:transform .25s}.tirador:hover::before{transform:scaleY(1.2)}.tarj:has(#cal:focus-visible) .tirador::before{outline:3px solid var(--ink);outline-offset:4px}
 @media(max-width:900px){.piece .info::before{content:none}.piece .where{margin-top:0}.stage{height:min(108vw,70svh)}.piece .info{padding-top:28px}.viewer{height:auto}}
 @media(min-width:901px){.stage.corre:not(.z){overflow:visible}.stage.corre:not(.z,.size)>img,.stage.corre.z>img{width:auto;height:100%;aspect-ratio:1;justify-self:start;margin-left:calc((var(--g) + 255px + 50vw)/2 - 50vh)}.piece .info{position:relative;z-index:1}}
 @media(min-width:901px){.stage.stage.corre.ancha>img{margin-left:0}.stage.stage.corre.baja>img{justify-self:center;margin-left:0}.stage.z~.tools .vw{visibility:hidden}.stage.z~.tools .zoomers{background:var(--day);margin-left:0}}
@@ -243,3 +243,16 @@ html:has(.medida[open]){overflow:hidden}
 .escribe .piece .info>*{animation:escribe .42s cubic-bezier(.45,0,.15,1) .3s backwards}@keyframes escribe{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 -10%)}}
 /* si la foto grande aún no ha llegado, la de la tarjeta se queda hasta que llegue */
 .abre.espera::view-transition-old(pieza){opacity:1;animation:queda 2.5s linear both}@keyframes queda{from,to{opacity:1}}
+/* portada: el reloj se ve desde el primer instante. Es una imagen del propio lienzo, en su mismo sitio, y se retira cuando el lienzo ya dibuja (medidas: poses() en film.js) */
+.portada{display:none}.live .portada{display:block;visibility:hidden;position:absolute;z-index:1;left:70.5%;top:52%;width:min(163.2svh,103.2%);height:auto;max-width:none;transform:translate(-50%,-50%);pointer-events:none}.live .portada.ya{visibility:visible}.live.ready .portada{display:none}
+/* las fotos quietas solo se piden si no hay lienzo */
+.js body:not(.quieto) .film .sc>img{display:none}
+@media(max-width:759.98px),(max-aspect-ratio:999/1000){.live .portada{left:50%;top:min(31.5svh,calc(64px + min(64.48vw,32.24svh)));width:min(148.8%,74.4svh)}}
+/* La Maison: en la primera pantalla solo la máquina; el reloj, con su correa, empieza por debajo */
+.m-hero img{height:100vh;height:100svh}@media(min-width:901px){.hilo{margin-top:calc(max(0px,var(--w)*.5986 - 50svh) + 5svh)}}
+/* en el teléfono no hay ventana de tamaño real: una nota invita a verlo en una pantalla mayor */
+.nota{display:none}@media(max-width:759.98px),(pointer:coarse) and (max-height:500px){#size-btn{display:none}.nota{display:block;margin-top:44px;max-width:27em}.nota .cota{position:relative;inset:auto;transform:none;width:38%;margin:0 0 18px}.nota p:last-child{margin:0;font-size:19px;line-height:1.42}}
+/* hasta que la portada esté montada no se enseña a medias; si el JavaScript no llega, aparece igualmente a los 4 s */
+.js body:not(.quieto) .film:not(.live) .sc{animation:monta 0s 4s both}@keyframes monta{from{visibility:hidden}to{visibility:visible}}
+.js body:not(.quieto) .film:not(.live){animation:hueco 0s 4s backwards}@keyframes hueco{from{height:100vh;overflow:hidden}}
+.js .film:not(.live){background:var(--day)}.js body:not(.quieto):has(.film:not(.live)) .top.clear{color:var(--ink)}
