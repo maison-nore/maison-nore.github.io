@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-419" data-base="" data-raiz="../" data-moneda="USD">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedir una cita en boutique | Maison Noré</title>
+<meta name="description" content="Reserve una hora privada en Ginebra, Zúrich, París, Londres, Madrid o Tokio y encuentre las piezas elegidas ya sobre la mesa.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Maison Noré"><meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Pedir una cita en boutique | Maison Noré"><meta property="og:description" content="Reserve una hora privada en Ginebra, Zúrich, París, Londres, Madrid o Tokio y encuentre las piezas elegidas ya sobre la mesa."><meta property="og:url" content="https://www.maisonnore.example/la/cita.html"><meta property="og:image" content="https://www.maisonnore.example/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#180e11">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:ital,wght@0,200..600;1,300&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=6e5812ff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.maisonnore.example/la/"},{"@type":"ListItem","position":2,"name":"Cita","item":"https://www.maisonnore.example/la/cita.html"}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top" id="top" data-tone="day">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Principal"><a href="colecciones.html">Colecciones</a><a href="maison.html">La Maison</a><a href="boutiques.html">Boutiques</a><a class="only-m" href="cita.html" aria-current="page">Pedir una cita</a><a class="only-m" href="servicio.html">Entrega y cuidado</a><div class="region-m"><ul class="region-f"><li><a href="../cita.html" hreflang="es-ES" lang="es-ES"><span>España</span> <span>Español, EUR</span></a></li><li><a href="../la/cita.html" hreflang="es-419" lang="es-419" aria-current="true"><span>Latinoamérica</span> <span>Español, USD</span></a></li><li><a href="../en/cita.html" hreflang="en" lang="en"><span>International</span> <span>English, CHF</span></a></li></ul></div></nav>
+  <a class="mark" href="index.html" aria-label="Maison Noré, inicio">NORÉ</a>
+  <div class="acts"><details class="region"><summary aria-label="Idioma y moneda"><span>USD</span></summary><ul class="region-l"><li><a href="../cita.html" hreflang="es-ES" lang="es-ES"><span>España</span> <span>Español, EUR</span></a></li><li><a href="../la/cita.html" hreflang="es-419" lang="es-419" aria-current="true"><span>Latinoamérica</span> <span>Español, USD</span></a></li><li><a href="../en/cita.html" hreflang="en" lang="en"><span>International</span> <span>English, CHF</span></a></li></ul></details><a class="only-d" href="cita.html" aria-current="page">Pedir una cita</a><a href="bandeja.html">Bandeja <span id="count" aria-label="vacía"></span></a></div>
+</header>
+<main id="contenido">
+
+<form class="cita" id="cita" data-tone="day" novalidate>
+ <div class="cita-main"><h1>Su cita</h1><p class="lead">Una hora, sin compromiso de compra. Elija y nosotros preparamos la mesa.</p>
+ <fieldset id="fs-house"><legend>¿En qué ciudad?</legend><div class="opts"><label><input type="radio" name="house" id="h-ginebra" value="Ginebra"><span><b>Ginebra</b>Rue du Rhône</span></label><label><input type="radio" name="house" id="h-zurich" value="Zúrich"><span><b>Zúrich</b>Bahnhofstrasse</span></label><label><input type="radio" name="house" id="h-paris" value="París"><span><b>París</b>Place Vendôme</span></label><label><input type="radio" name="house" id="h-londres" value="Londres"><span><b>Londres</b>Mount Street</span></label><label><input type="radio" name="house" id="h-madrid" value="Madrid"><span><b>Madrid</b>Calle de Ortega y Gasset</span></label><label><input type="radio" name="house" id="h-tokio" value="Tokio"><span><b>Tokio</b>Ginza</span></label></div><p class="err" id="e-house"></p></fieldset>
+ <fieldset id="fs-day"><legend>¿Qué día le viene bien?</legend><div class="cal-h"><button type="button" id="prev" aria-label="Mes anterior">←</button><b id="month" aria-live="polite"></b><button type="button" id="next" aria-label="Mes siguiente">→</button></div><div class="cal" id="cal-grid"></div><div class="opts hours-o" id="slots" hidden><label><input type="radio" name="time" id="t-1030" value="10:30"><span><b>10:30</b></span></label><label><input type="radio" name="time" id="t-1200" value="12:00"><span><b>12:00</b></span></label><label><input type="radio" name="time" id="t-1500" value="15:00"><span><b>15:00</b></span></label><label><input type="radio" name="time" id="t-1630" value="16:30"><span><b>16:30</b></span></label><label><input type="radio" name="time" id="t-1730" value="17:30"><span><b>17:30</b></span></label></div><p class="err" id="e-day"></p></fieldset>
+ <fieldset id="fs-you"><legend>¿A quién esperamos?</legend>
+  <label class="f" for="nombre">Nombre y apellido<input id="nombre" name="nombre" autocomplete="name" required></label><p class="err" id="e-nombre"></p>
+  <label class="f" for="correo">Correo electrónico<input id="correo" name="correo" type="email" autocomplete="email" required></label><p class="err" id="e-correo"></p>
+  <label class="f" for="nota">¿Algo que debamos saber? (opcional)<textarea id="nota" name="nota" rows="3" placeholder="Una fecha, una medida, el nombre de quien la usará"></textarea></label>
+  <label class="chk"><input type="checkbox" id="secreto"><span>Es una sorpresa. Escríbanme con discreción.</span></label></fieldset>
+ <button class="btn dark" type="submit">Pedir esta cita</button></div>
+ <aside class="table"><h2>Sobre la mesa</h2><ul id="on-table"></ul><p id="sum"></p></aside>
+</form>
+<section class="done" id="done" data-tone="plum" hidden tabindex="-1"><h1 id="done-t"></h1><p id="done-p"></p><div class="row"><a class="btn" id="ics" download="cita-maison-nore.ics">Guardar en mi calendario</a><a class="link" href="colecciones.html">Seguir mirando</a></div></section>
+</main>
+<footer class="foot rise ocaso" data-tone="night">
+  <div class="foot-in">
+    <p class="foot-line">Le esperamos.<br>Cuando usted quiera.</p>
+    <div><h2>Las piezas</h2><a href="colecciones.html#aube">Aube</a><a href="colecciones.html#meridienne">Méridienne</a><a href="colecciones.html#crepuscule">Crépuscule</a><a href="colecciones.html#rosee">Rosée</a><a href="colecciones.html#ombre">Ombre</a><a href="colecciones.html#vepres">Vêpres</a><a href="colecciones.html#minuit">Minuit</a></div>
+    <div><h2>Las casas</h2><a href="boutiques.html#ginebra">Ginebra</a><a href="boutiques.html#zurich">Zúrich</a><a href="boutiques.html#paris">París</a><a href="boutiques.html#londres">Londres</a><a href="boutiques.html#madrid">Madrid</a><a href="boutiques.html#tokio">Tokio</a></div>
+    <div><h2>A su servicio</h2><a href="cita.html">Pedir una cita</a><a href="servicio.html#entrega">Entrega</a><a href="servicio.html#devolucion">Devolución</a><a href="servicio.html#cuidado">Cuidado y garantía</a><a href="maison.html">La Maison</a></div>
+  </div>
+  <nav class="versiones" aria-label="Idioma y moneda"><ul class="region-f"><li><a href="../cita.html" hreflang="es-ES" lang="es-ES"><span>España</span> <span>Español, EUR</span></a></li><li><a href="../la/cita.html" hreflang="es-419" lang="es-419" aria-current="true"><span>Latinoamérica</span> <span>Español, USD</span></a></li><li><a href="../en/cita.html" hreflang="en" lang="en"><span>International</span> <span>English, CHF</span></a></li></ul></nav>
+  <p class="note">© Maison Noré. Versión de presentación: nombres de piezas, precios, datos técnicos, direcciones y condiciones son contenido de muestra.</p>
+</footer>
+<script type="application/json" id="txt">{"Le enseñaremos la casa entera. ":"Le mostraremos la casa entera. "}</script>
+<script src="../sitio.js?v=36e164ea" defer></script>
+</body>
+</html>

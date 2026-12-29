@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-base="" data-raiz="../" data-moneda="CHF">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your tray | Maison Noré</title>
+<meta name="description" content="The pieces you have set aside, to buy or to see in a boutique.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Maison Noré"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Your tray | Maison Noré"><meta property="og:description" content="The pieces you have set aside, to buy or to see in a boutique."><meta property="og:url" content="https://www.maisonnore.example/en/bandeja.html"><meta property="og:image" content="https://www.maisonnore.example/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#180e11">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:ital,wght@0,200..600;1,300&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=6e5812ff">
+
+</head>
+<body class="inner">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top" id="top" data-tone="day">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="colecciones.html">Collections</a><a href="maison.html">La Maison</a><a href="boutiques.html">Boutiques</a><a class="only-m" href="cita.html">Book a visit</a><a class="only-m" href="servicio.html">Delivery and care</a><div class="region-m"><ul class="region-f"><li><a href="../bandeja.html" hreflang="es-ES" lang="es-ES"><span>España</span> <span>Español, EUR</span></a></li><li><a href="../la/bandeja.html" hreflang="es-419" lang="es-419"><span>Latinoamérica</span> <span>Español, USD</span></a></li><li><a href="../en/bandeja.html" hreflang="en" lang="en" aria-current="true"><span>International</span> <span>English, CHF</span></a></li></ul></div></nav>
+  <a class="mark" href="index.html" aria-label="Maison Noré, home">NORÉ</a>
+  <div class="acts"><details class="region"><summary aria-label="Language and currency"><span>CHF</span></summary><ul class="region-l"><li><a href="../bandeja.html" hreflang="es-ES" lang="es-ES"><span>España</span> <span>Español, EUR</span></a></li><li><a href="../la/bandeja.html" hreflang="es-419" lang="es-419"><span>Latinoamérica</span> <span>Español, USD</span></a></li><li><a href="../en/bandeja.html" hreflang="en" lang="en" aria-current="true"><span>International</span> <span>English, CHF</span></a></li></ul></details><a class="only-d" href="cita.html">Book a visit</a><a href="bandeja.html" aria-current="page">Tray <span id="count" aria-label="empty"></span></a></div>
+</header>
+<main id="contenido">
+
+<div class="tray" data-tone="day"><div class="intro"><h1>Your tray</h1><p id="tray-p">The pieces you set aside stay here. They do not expire.</p></div>
+<div id="tray-empty"><p class="lead">It is still empty.</p><a class="btn dark" href="colecciones.html">See all forty</a></div>
+<div id="tray-full" hidden>
+ <section id="t-buy"><h2>To buy here</h2><ul class="lines" id="l-buy"></ul>
+  <div class="total"><p>Total <b id="total"></b></p><p>Taxes, insurance and hand delivery included. Nothing is added later.</p><button type="button" class="btn dark" id="go-pay">Buy</button></div></section>
+ <section id="t-see"><h2>To see in a boutique</h2><ul class="lines" id="l-see"></ul><a class="btn dark" href="cita.html">Book a visit with them</a></section>
+</div>
+<form id="pay" class="pay" hidden novalidate><h2>Where shall we deliver it?</h2>
+ <label class="f" for="p-nombre">Full name<input id="p-nombre" autocomplete="name" required></label><p class="err" id="e-p-nombre"></p>
+ <label class="f" for="p-correo">Email<input id="p-correo" type="email" autocomplete="email" required></label><p class="err" id="e-p-correo"></p>
+ <label class="f" for="p-dir">Address<input id="p-dir" autocomplete="street-address" required></label><p class="err" id="e-p-dir"></p>
+ <div class="two"><div><label class="f" for="p-cp">Postcode<input id="p-cp" autocomplete="postal-code" required></label><p class="err" id="e-p-cp"></p></div><div><label class="f" for="p-ciudad">City<input id="p-ciudad" autocomplete="address-level2" required></label><p class="err" id="e-p-ciudad"></p></div></div>
+ <label class="chk"><input type="checkbox" id="regalo"><span>It is a gift: no price in the box</span></label>
+ <label class="f" for="carta" id="carta-l" hidden>We write your note by hand<textarea id="carta" rows="3" maxlength="280"></textarea></label>
+ <button class="btn dark" type="submit">Continue to payment</button><p class="said" id="pay-said" role="status" tabindex="-1"></p></form>
+</div>
+<script type="application/json" id="data">[{"s":"aube-rose","n":"Aube Rosé","p":8900,"o":true},{"s":"aube-email","n":"Aube Émail","p":19800,"o":false},{"s":"aube-prune","n":"Aube Prune","p":7600,"o":true},{"s":"aube-opaline","n":"Aube Opaline","p":17400,"o":true},{"s":"aube-ardoise","n":"Aube Ardoise","p":28600,"o":false},{"s":"aube-guilloche","n":"Aube Guilloché","p":21200,"o":false},{"s":"meridienne-lune","n":"Méridienne Lune","p":26900,"o":false},{"s":"meridienne-chronographe","n":"Méridienne Chronographe","p":24500,"o":false},{"s":"meridienne-perpetuelle","n":"Méridienne Perpétuelle","p":68000,"o":false},{"s":"meridienne-deux-fuseaux","n":"Méridienne Deux Fuseaux","p":14800,"o":true},{"s":"meridienne-regulateur","n":"Méridienne Régulateur","p":23800,"o":false},{"s":"meridienne-squelette","n":"Méridienne Squelette","p":74000,"o":false},{"s":"crepuscule-ovale","n":"Crépuscule Ovale","p":18900,"o":false},{"s":"crepuscule-lingot","n":"Crépuscule Lingot","p":27500,"o":false},{"s":"crepuscule-riviere","n":"Crépuscule Rivière","p":46000,"o":false},{"s":"crepuscule-coussin","n":"Crépuscule Coussin","p":11200,"o":true},{"s":"crepuscule-jonc","n":"Crépuscule Jonc","p":16400,"o":false},{"s":"crepuscule-navette","n":"Crépuscule Navette","p":39500,"o":false},{"s":"rosee-solitaire","n":"Rosée Solitaire","p":14500,"o":true},{"s":"rosee-pendantes","n":"Rosée Pendantes","p":32800,"o":false},{"s":"rosee-riviere","n":"Rosée Rivière","p":88000,"o":false},{"s":"rosee-eternite","n":"Rosée Éternité","p":19600,"o":false},{"s":"rosee-goutte","n":"Rosée Goutte","p":12900,"o":true},{"s":"rosee-ligne","n":"Rosée Ligne","p":24800,"o":false},{"s":"ombre-manchette","n":"Ombre Manchette","p":13800,"o":true},{"s":"ombre-sceau","n":"Ombre Sceau","p":4200,"o":true},{"s":"ombre-ruban","n":"Ombre Ruban","p":5600,"o":true},{"s":"ombre-torque","n":"Ombre Torque","p":15900,"o":false},{"s":"ombre-arete","n":"Ombre Arête","p":4900,"o":true},{"s":"ombre-boutons","n":"Ombre Boutons","p":3800,"o":true},{"s":"vepres-emeraude","n":"Vêpres Émeraude","p":42000,"o":false},{"s":"vepres-saphir","n":"Vêpres Saphir","p":38500,"o":false},{"s":"vepres-rubellite","n":"Vêpres Rubellite","p":21700,"o":false},{"s":"vepres-spinelle","n":"Vêpres Spinelle","p":16800,"o":false},{"s":"vepres-padparadscha","n":"Vêpres Padparadscha","p":54000,"o":false},{"s":"vepres-croissant","n":"Vêpres Croissant","p":29400,"o":false},{"s":"minuit-tourbillon","n":"Minuit Tourbillon","p":0,"o":false},{"s":"minuit-repetition","n":"Minuit Répétition","p":0,"o":false},{"s":"minuit-laurier","n":"Minuit Laurier","p":0,"o":false},{"s":"minuit-savonnette","n":"Minuit Savonnette","p":0,"o":false}]</script>
+</main>
+<footer class="foot rise ocaso" data-tone="night">
+  <div class="foot-in">
+    <p class="foot-line">We are here.<br>Whenever you are ready.</p>
+    <div><h2>The pieces</h2><a href="colecciones.html#aube">Aube</a><a href="colecciones.html#meridienne">Méridienne</a><a href="colecciones.html#crepuscule">Crépuscule</a><a href="colecciones.html#rosee">Rosée</a><a href="colecciones.html#ombre">Ombre</a><a href="colecciones.html#vepres">Vêpres</a><a href="colecciones.html#minuit">Minuit</a></div>
+    <div><h2>The houses</h2><a href="boutiques.html#ginebra">Geneva</a><a href="boutiques.html#zurich">Zurich</a><a href="boutiques.html#paris">Paris</a><a href="boutiques.html#londres">London</a><a href="boutiques.html#madrid">Madrid</a><a href="boutiques.html#tokio">Tokyo</a></div>
+    <div><h2>At your service</h2><a href="cita.html">Book a visit</a><a href="servicio.html#entrega">Delivery</a><a href="servicio.html#devolucion">Returns</a><a href="servicio.html#cuidado">Care and warranty</a><a href="maison.html">La Maison</a></div>
+  </div>
+  <nav class="versiones" aria-label="Language and currency"><ul class="region-f"><li><a href="../bandeja.html" hreflang="es-ES" lang="es-ES"><span>España</span> <span>Español, EUR</span></a></li><li><a href="../la/bandeja.html" hreflang="es-419" lang="es-419"><span>Latinoamérica</span> <span>Español, USD</span></a></li><li><a href="../en/bandeja.html" hreflang="en" lang="en" aria-current="true"><span>International</span> <span>English, CHF</span></a></li></ul></nav>
+  <p class="note">© Maison Noré. Presentation version: piece names, prices, technical data, addresses and terms are sample content.</p>
+</footer>
+<script type="application/json" id="txt">{"Precio en conversación":"Price in conversation","1 pieza":"1 piece","{n} piezas":"{n} pieces","vacía":"empty","Cerrar":"Close","Menú":"Menu","Vista giratoria de la pieza":"Rotating view of the piece","Preparando":"Preparing","No se pudo cargar. Reintentar":"Could not load. Try again","Girar 360°":"Turn 360°","Ver mi bandeja":"View my tray","Apartada. Puede seguir mirando.":"Set aside. Do keep looking.","Falta algo en este correo. Revíselo, por favor.":"Something is missing in this email address. Please check it.","Nada todavía. Puede venir sin haber elegido, o apartar antes las que le llamen.":"Nothing yet. You can come without having chosen, or set aside the ones that call to you.","Ver las cuarenta":"See all forty","Quitar":"Remove","Elija una ciudad.":"Please choose a city.","Elija un día.":"Please choose a day.","Elija una hora.":"Please choose a time.","¿Cómo se llama?":"What is your name?","Necesitamos un correo para confirmarle.":"We need an email address to confirm.","Su pieza estará sobre la mesa. ":"Your piece will be on the table. ","Sus {n} piezas estarán sobre la mesa. ":"Your {n} pieces will be on the table. ","Le enseñaremos la casa entera. ":"We will show you the whole house. ","Y no diremos una palabra. ":"And we will not say a word. ","(Versión de presentación: la solicitud aún no se envía a la boutique.)":"(Presentation version: the request is not yet sent to the boutique.)","Cita":"Visit","¿A nombre de quién?":"In whose name?","Necesitamos un correo para acordar el día.":"We need an email address to agree on the day.","¿Dónde la llevamos?":"Where shall we take it?","Falta el código.":"The postcode is missing.","Falta la ciudad.":"The city is missing.","Todo listo. Versión de presentación: aquí se abre la pasarela de pago de la Maison. No se ha cobrado nada.":"All set. Presentation version: the Maison’s payment page opens here. Nothing has been charged.","Acérquese.":"Come closer.","La esfera.":"The dial.","Acero cepillado en vertical y un segundero que gira en su propio surco.":"Vertically brushed, with a seconds hand turning in its own groove.","El movimiento.":"The movement.","Un reloj mecánico no tiene pila. Lo mueve usted.":"A mechanical watch has no battery. You are what moves it.","Ya late.":"It is beating.","El segundero acaba de arrancar al otro lado. Siga bajando y véalo.":"The seconds hand has just started on the other side. Keep scrolling to see it."}</script>
+<script src="../sitio.js?v=36e164ea" defer></script>
+</body>
+</html>
